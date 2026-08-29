@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Five Years, One Story</title>
+<meta name="description" content="A little corner of the internet for the two of us." />
+<meta name="theme-color" content="#140d14" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="is-locked">
+
+  <!-- floating hearts -->
+  <canvas id="hearts" class="fx-canvas" aria-hidden="true"></canvas>
+  <!-- finale confetti -->
+  <canvas id="confetti" class="fx-canvas fx-canvas--top" aria-hidden="true"></canvas>
+
+  <!-- scroll progress -->
+  <div class="progress" aria-hidden="true"><span id="progressBar" class="progress__bar"></span></div>
+
+  <!-- ============ GATE ============ -->
+  <section class="gate" id="gate">
+    <p class="gate__kicker" id="gateHint">A little something for you</p>
+    <button class="envelope" id="envelope" aria-label="Open the letter">
+      <span class="envelope__back"></span>
+      <span class="envelope__letter"></span>
+      <span class="envelope__front"></span>
+      <span class="envelope__flap"></span>
+      <span class="envelope__seal">&#10084;</span>
+    </button>
+    <p class="gate__hint">tap to open</p>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <main class="story" id="story">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <p class="hero__kicker reveal" id="heroKicker"></p>
+      <h1 class="hero__names reveal" id="heroNames"></h1>
+      <div class="hero__five reveal" aria-hidden="true">
+        <span>5</span>
+        <small>years</small>
+      </div>
+      <p class="hero__subtitle reveal" id="heroSubtitle"></p>
+
+      <ul class="stats reveal" id="stats"></ul>
+
+      <a class="scroll-cue" href="#timeline" aria-label="Start our story">
+        <span>our story</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section timeline" id="timeline">
+      <header class="section__head">
+        <p class="eyebrow reveal">Chapter by chapter</p>
+        <h2 class="reveal">How we got here</h2>
+      </header>
+      <ol class="tl" id="tl"></ol>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="gallery">
+      <header class="section__head">
+        <p class="eyebrow reveal">The camera roll</p>
+        <h2 class="reveal">Moments I keep</h2>
+      </header>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- REASONS -->
+    <section class="section reasons" id="reasons">
+      <header class="section__head">
+        <p class="eyebrow reveal">Tap a card</p>
+        <h2 class="reveal" id="reasonsTitle"></h2>
+      </header>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="section letter" id="letter">
+      <article class="paper reveal">
+        <p class="paper__greeting" id="letterGreeting"></p>
+        <div class="paper__body" id="letterBody"></div>
+        <p class="paper__signoff"><span id="letterSignoff"></span><br /><em id="letterName"></em></p>
+      </article>
+    </section>
+
+    <!-- FINALE -->
+    <section class="section finale" id="finale">
+      <h2 class="finale__title reveal" id="finaleTitle"></h2>
+      <p class="finale__text reveal" id="finaleText"></p>
+      <button class="btn reveal" id="replay"></button>
+    </section>
+
+    <footer class="footer">
+      <span id="footerNames"></span>
+    </footer>
+  </main>
+
+  <!-- music -->
+  <button class="music" id="music" hidden aria-pressed="false">
+    <span class="music__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="music__label" id="musicLabel">Our song</span>
+  </button>
+  <audio id="audio" loop preload="none"></audio>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+    <button class="lightbox__close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
