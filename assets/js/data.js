@@ -12,7 +12,7 @@ const CONFIG = {
   startDate: "2021-09-03",
 
   // Shown on the envelope before she opens it.
-  gateHint: "A little something for you",
+  gateHint: "A little something for My Panda Kutty",
 
   // Hero
   heroKicker: "Five years of us",
@@ -21,7 +21,7 @@ const CONFIG = {
   /* ---- Background music (optional) ------------------------
      Drop an mp3 in assets/music/ and put the path here.
      Leave it as "" to hide the music button entirely.        */
-  music: "",
+  music: "assets/music/love.mp3",
   musicTitle: "Our song",
 
   /* ---- The timeline ---------------------------------------
