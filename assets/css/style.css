@@ -472,6 +472,10 @@ body.is-open .story { opacity: 1; }
   perspective: 900px;
 }
 .card__inner {
+  /* Must be block: .card__inner is a <span>, and CSS transforms are ignored
+     on non-replaced inline elements, so the rotateY below would never apply.
+     width/height/preserve-3d don't apply to inline boxes either. */
+  display: block;
   position: relative;
   width: 100%; height: 100%;
   transform-style: preserve-3d;
