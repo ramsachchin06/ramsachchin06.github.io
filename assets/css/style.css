@@ -427,18 +427,81 @@ body.is-open .story { opacity: 1; }
     repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0 10px, transparent 10px 20px);
 }
 
+/* Timeline photos keep their own shape — one per chapter, nothing to align
+   with, so portrait and landscape shots both show in full instead of being
+   cropped into a fixed 4:3 box. */
+.tl__item .frame {
+  aspect-ratio: auto;
+}
+.tl__item .frame img {
+  height: auto;
+  max-height: 72svh;
+  object-fit: contain;
+}
+/* Missing photos have no image to give the frame height, so restore a box. */
+.tl__item .frame.is-missing {
+  aspect-ratio: 4 / 3;
+}
+
+/* Blurred backdrop fill: the photo repeated behind itself, scaled to cover
+   and blurred, so letterbox gutters take their colour from the image rather
+   than showing empty background. Drifts slowly to keep it feeling alive. */
+.tl__item .frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--frame-bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(34px) saturate(1.7) brightness(.55);
+  animation: breathe 16s ease-in-out infinite;
+  z-index: 0;
+}
+/* Soft vignette so the photo edges read as a frame against the blur.
+   Excludes .is-missing, which uses ::after for its placeholder label. */
+.tl__item .frame:not(.is-missing)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 58%, rgba(10, 6, 9, .45));
+}
+.frame img { position: relative; z-index: 1; }
+/* Keep the missing-photo placeholder above both layers. */
+.frame.is-missing::after { z-index: 3; }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1.12) translate3d(0, 0, 0); }
+  50%      { transform: scale(1.22) translate3d(0, -2%, 0); }
+}
+
 /* ============================================================
    GALLERY
    ============================================================ */
+/* Masonry via CSS columns: every photo keeps its own aspect ratio and packs
+   into the shortest column, so nothing is cropped and nothing is letterboxed.
+   Portrait and landscape shots can sit side by side without a fixed cell. */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: clamp(.6rem, 1.6vw, 1.1rem);
+  display: block;
+  column-count: 3;
+  column-gap: clamp(.6rem, 1.6vw, 1.1rem);
 }
-.grid .frame { aspect-ratio: 1; }
-.grid .frame:nth-child(6n + 1) { grid-row: span 2; aspect-ratio: 1 / 2.06; }
+.grid .frame {
+  aspect-ratio: auto;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin-bottom: clamp(.6rem, 1.6vw, 1.1rem);
+}
+.grid .frame img {
+  height: auto;
+  object-fit: contain;
+}
+/* Missing photos have no image to give the frame height, so restore a box. */
+.grid .frame.is-missing { aspect-ratio: 4 / 3; }
 .frame__cap {
   position: absolute;
+  z-index: 3; /* above .frame img, which is z-index 1 for the backdrop fill */
   inset: auto 0 0 0;
   padding: 2.2rem .9rem .8rem;
   font-size: .72rem;
@@ -691,8 +754,7 @@ body.is-open .music { opacity: 1; }
   .tl__item:nth-child(even)::after { left: 1px; right: auto; }
   .tl__item:nth-child(odd) .tl__text { margin-left: 0; }
 
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .grid .frame:nth-child(6n + 1) { grid-row: auto; aspect-ratio: 1; }
+  .grid { column-count: 2; }
 
   .lightbox { grid-template-columns: 1fr; }
   .lightbox__nav { position: absolute; bottom: 1.2rem; }

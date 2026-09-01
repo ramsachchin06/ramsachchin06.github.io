@@ -77,7 +77,9 @@ const CONFIG = {
     { photo: "assets/photos/moment-5.jpg", caption: "The trip" },
     { photo: "assets/photos/moment-6.jpg", caption: "Just us" },
     { photo: "assets/photos/moment-7.jpg", caption: "Sunday morning" },
-    { photo: "assets/photos/moment-8.jpg", caption: "Forever this" }
+    { photo: "assets/photos/moment-8.jpg", caption: "Forever this" },
+    { photo: "assets/photos/moment-9.jpg", caption: "Still us" },
+    { photo: "assets/photos/moment-10.jpg", caption: "My favourite" }
   ],
 
   /* ---- Reasons (tap to reveal cards) --------------------- */

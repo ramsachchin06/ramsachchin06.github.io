@@ -48,6 +48,8 @@
     btn.dataset.label = label || "a photo goes here";
     btn.dataset.index = index;
     btn.setAttribute("aria-label", `Open photo: ${label || "photo"}`);
+    // Feeds the blurred backdrop fill that colours the letterbox gutters.
+    btn.style.setProperty("--frame-bg", `url("${photo}")`);
 
     const img = document.createElement("img");
     img.loading = "lazy";
