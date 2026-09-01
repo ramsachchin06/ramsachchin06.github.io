@@ -31,35 +31,35 @@ const CONFIG = {
   timeline: [
     {
       label: "Year One",
-      date: "2021",
+      date: "2021 – 2022",
       title: "The beginning",
       text: "The day everything quietly changed. I had no idea I was meeting the person I'd build a life around.",
       photo: "assets/photos/year-1.jpg"
     },
     {
       label: "Year Two",
-      date: "2022",
+      date: "2022 – 2023",
       title: "Finding our rhythm",
       text: "We learned each other's silences, favourite orders and worst jokes. Home stopped being a place.",
       photo: "assets/photos/year-2.jpg"
     },
     {
       label: "Year Three",
-      date: "2023",
+      date: "2023 – 2024",
       title: "Us against everything",
       text: "The year that tested us and lost. We came out of it closer than we went in.",
       photo: "assets/photos/year-3.jpg"
     },
     {
       label: "Year Four",
-      date: "2024",
+      date: "2024 – 2025",
       title: "Adventures",
       text: "New cities, terrible directions, the best food, and a camera roll neither of us can delete.",
       photo: "assets/photos/year-4.jpg"
     },
     {
       label: "Year Five",
-      date: "2025",
+      date: "2025 – 2026",
       title: "Here, now",
       text: "Five years in and I still look for you first in every room.",
       photo: "assets/photos/year-5.jpg"
